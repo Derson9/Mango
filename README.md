@@ -1,6 +1,6 @@
 # Algorithm Analysis & Design Project: QuickSort DoS Attack vs. Merge Sort in Go
 
-![Go Version](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)
+![Go Version](https://img.shields.io/badge/Go-1.26.6%2B-00ADD8?logo=go&logoColor=white)
 ![Strategy](https://img.shields.io/badge/Strategy-Divide%20%26%20Conquer-4B5563)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Standard%20Library%20Only-10B981)
 
@@ -42,9 +42,14 @@ flowchart TD
 
 ## Quick Start
 
-Requires **Go 1.22+** (zero external dependencies):
+The project requires **Go 1.26.6 or later**, as specified in `go.mod`. It uses only the Go standard library. No external packages or data files are required.
+
+1. If needed, install Go from the [official downloads page](https://go.dev/dl/).
+2. Extract the ZIP archive and open a terminal in the directory containing `main.go` (the entry point) and `go.mod`.
+3. Check the Go version and run the program.
 
 ```bash
+go version
 go run .
 ```
 
@@ -54,6 +59,19 @@ Algorithms Project — QuickSort DoS Attack vs. MergeSort
 2. Run benchmark (Random vs. Sorted attack: 1k / 10k / 50k)
 Choose (1 or 2):
 ```
+
+**Option 1 — Custom input**
+
+Enter `1`, then enter `45 12 99 5 23`. Both algorithms should produce the following sorted values. The program also prints the elapsed time for each sort.
+
+```text
+MergeSort: [5 12 23 45 99]
+QuickSort: [5 12 23 45 99]
+```
+
+**Option 2 — Benchmark**
+
+Run `go run .` again and enter `2`. The program generates six test cases covering random and ascending input at three sizes. Each row should show `true` in the `Valid` column, meaning both results match Go’s built-in sort. Timings vary by machine and run.
 
 ---
 
@@ -91,8 +109,8 @@ Choose (1 or 2):
 | 50,000 | Sorted (Attack) | 2.061 | **560.868** | `true` |
 
 ### Key Takeaways
-- **Normal Traffic (`50,000` Random):** Quick Sort (`2.046 ms`) is **~2× faster** than Merge Sort (`4.111 ms`) because it sorts **in-place** with better CPU cache locality.
-- **Attack Traffic (`50,000` Sorted):** Quick Sort degrades to **`560.868 ms` (~274× slower)** due to $O(n^2)$ unbalanced partitions, while Merge Sort remains flat at **`2.061 ms`**.
+- With 50,000 random values, Quick Sort took about half as long as Merge Sort (2.046 ms versus 4.111 ms).
+- With 50,000 sorted values, Quick Sort took about 272 times as long as Merge Sort (560.868 ms versus 2.061 ms). Choosing the last value as the pivot left one partition empty at every step.
 - **Real-World Fix:** Modern standard libraries prevent this attack by replacing naive Quick Sort with hybrid algorithms — Go uses **pdqsort**, C++ uses **Introsort**, and Python/Java use **TimSort**.
 
 ---
